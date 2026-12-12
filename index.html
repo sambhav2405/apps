@@ -144,6 +144,7 @@ header nav a:hover{background:rgba(255,255,255,.17);translate:0 -1px}
   <ol>
     <li>Tap <b>Download APK</b> on your Android phone (Android 10 or newer).</li>
     <li>Open the downloaded file. If asked, allow your browser to install unknown apps.</li>
+    <li>Apps tell you when a new version is out. Tap <b>Update</b> and your data stays. (Jharokha has no internet permission, so use <b>Check for update</b> in its settings.)</li>
     <li>Tap <b>Install</b>. Play Protect may warn you because the app is not from the Play Store.</li>
     <li>For Gullak, Android may block the SMS permission for side-loaded apps. Open the app's info page, tap the three dots, choose <b>Allow restricted settings</b>, then give the permission.</li>
   </ol>
@@ -270,7 +271,7 @@ APPS.forEach(p=>{
   s.style.cssText=`--c:${p.c};--d:${p.d};--on:${p.on}`;
   s.innerHTML=`<div class="reveal"><h2>${p.name}</h2><p class="lead">${p.lead}</p><ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
    <div class="actions"><a class="btn" href="${gh(p.repo,p.file)}">Download APK</a>${p.extra?`<a class="btn line" href="${p.extra[1]}">${p.extra[0]}</a>`:''}</div>
-   <div class="meta">Version ${p.ver}, ${p.size}, Android 10+ &nbsp; <a href="https://github.com/sambhav2405/${p.repo}">Source code</a></div></div>
+   <div class="meta">Version <span class="ver" data-repo="${p.repo}">${p.ver}</span>, ${p.size}, Android 10+ &nbsp; <a href="https://github.com/sambhav2405/${p.repo}">Source code</a></div></div>
   <div class="stage reveal"><div class="rig"><div class="phone"><div class="screen" style="${p.ui[0]}">${p.views.map((v,i)=>`<div class="view ${i?'':'on'}">${v[1]}</div>`).join('')}</div></div>
    <div class="float a">${p.floats[0]}</div><div class="float b">${p.floats[1]}</div></div>
    <div class="tabs">${p.views.map((v,i)=>`<button class="${i?'':'on'}">${v[0]}</button>`).join('')}</div></div>`;
@@ -288,6 +289,9 @@ document.head.insertAdjacentHTML('beforeend','<style>@keyframes spin{to{transfor
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{if(reduce)return;const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*14}deg)`};c.onpointerleave=()=>c.style.transform=''});
+
+/* show the newest version of each app */
+document.querySelectorAll('.ver').forEach(e=>fetch(`https://api.github.com/repos/sambhav2405/${e.dataset.repo}/releases/latest`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.tag_name)e.textContent=j.tag_name.replace(/^v/,'')}).catch(()=>{}));
 
 /* 3D orbit: drag to spin, click to jump */
 const orbit=document.getElementById('orbit');
