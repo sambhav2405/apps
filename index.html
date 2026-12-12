@@ -8,9 +8,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='13' fill='%23ffd166'/><ellipse cx='32' cy='32' rx='29' ry='11' fill='none' stroke='%23cfd6ff' stroke-width='4' transform='rotate(-24 32 32)'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf0e4;--bg2:#ffd9c7;--ink:#3b1d33;--mute:#7a5a6e;--line:rgba(95,40,70,.17);--panel:rgba(255,255,255,.62);--spark:190,80,110}
+:root{--bg:#0f2b23;--bg2:#1f4d3a;--ink:#f0fbf3;--mute:#a9cdb9;--line:rgba(200,255,220,.16);--panel:rgba(255,255,255,.06);--spark:200,255,220}
 :root[data-t="plum"]{--bg:#2b0f2e;--bg2:#5a1f48;--ink:#fff0f5;--mute:#dcb2cb;--line:rgba(255,200,230,.18);--panel:rgba(255,255,255,.06);--spark:255,200,225}
-:root[data-t="forest"]{--bg:#0f2b23;--bg2:#1f4d3a;--ink:#f0fbf3;--mute:#a9cdb9;--line:rgba(200,255,220,.16);--panel:rgba(255,255,255,.06);--spark:200,255,220}
+:root[data-t="cream"]{--bg:#fbf0e4;--bg2:#ffd9c7;--ink:#3b1d33;--mute:#7a5a6e;--line:rgba(95,40,70,.17);--panel:rgba(255,255,255,.62);--spark:190,80,110}
 .themes{display:flex;gap:10px}.themes button{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);cursor:pointer}.themes button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
 html{background:var(--bg)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -98,7 +98,7 @@ footer{padding:34px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <header class="wrap">
   <b>Sambhav Apps</b>
   <nav><a href="#face-orbit">Apps</a><a href="#together">Ecosystem</a><a href="#install">How to install</a><a href="https://sambhav2405.github.io/">Portfolio</a></nav>
-  <div class="themes" role="group" aria-label="Page colour"><button data-t="" style="background:#fbdccb" title="Cream" aria-label="Cream"></button><button data-t="plum" style="background:#5a1f48" title="Plum" aria-label="Plum"></button><button data-t="forest" style="background:#1f4d3a" title="Forest" aria-label="Forest"></button></div>
+  <div class="themes" role="group" aria-label="Page colour"><button data-t="" style="background:#1f4d3a" title="Forest" aria-label="Forest"></button><button data-t="cream" style="background:#fbdccb" title="Cream" aria-label="Cream"></button><button data-t="plum" style="background:#5a1f48" title="Plum" aria-label="Plum"></button></div>
 </header>
 
 <section class="wrap hero">
@@ -288,10 +288,10 @@ place();
 if(!reduce)(function spin(){if(drag===null&&!over){angle+=speed;place()}requestAnimationFrame(spin)})();
 
 /* page colour, remembered on this device */
-let spark='190,80,110';
+let spark='200,255,220';
 const setTheme=t=>{document.documentElement.dataset.t=t;spark=getComputedStyle(document.documentElement).getPropertyValue('--spark').trim();document.querySelectorAll('.themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
 document.querySelectorAll('.themes button').forEach(b=>b.onclick=()=>{setTheme(b.dataset.t);try{localStorage.t=b.dataset.t}catch(e){}});
-let saved='';try{saved=localStorage.t||''}catch(e){}setTheme(saved);
+let saved='';try{saved=['cream','plum'].includes(localStorage.t)?localStorage.t:''}catch(e){}setTheme(saved);
 
 /* drifting dots */
 const cv=document.getElementById('stars'),g=cv.getContext('2d');let W,H,st=[];
