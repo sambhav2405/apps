@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sambhav Apps: free Android apps by Sambhav Jain</title>
-<meta name="description" content="Face Orbit, Sambhav Gallery, Kharcha, Music, File Hub and QR Drop. Download the APKs directly.">
+<title>Pitara: free Android apps by Sambhav Jain</title>
+<meta name="description" content="Face Orbit, Jharokha, Gullak, Dhun, File Hub and QR Drop. Download the APKs directly.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='13' fill='%23ffd166'/><ellipse cx='32' cy='32' rx='29' ry='11' fill='none' stroke='%23cfd6ff' stroke-width='4' transform='rotate(-24 32 32)'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -113,7 +113,7 @@ header nav a:hover{background:rgba(255,255,255,.17);translate:0 -1px}
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="wrap">
-  <b>Sambhav Apps</b>
+  <b>Pitara</b>
   <nav><a href="#face-orbit">Apps</a><a href="#together">Ecosystem</a><a href="#install">How to install</a><a href="https://sambhav2405.github.io/">Portfolio</a></nav>
   <div class="themes" role="group" aria-label="Page colour"><button data-t="" style="background:#1f4d3a" title="Forest" aria-label="Forest"></button><button data-t="cream" style="background:#fbdccb" title="Cream" aria-label="Cream"></button><button data-t="plum" style="background:#5a1f48" title="Plum" aria-label="Plum"></button></div>
 </header>
@@ -133,7 +133,7 @@ header nav a:hover{background:rgba(255,255,255,.17);translate:0 -1px}
   <h2>Better together</h2>
   <p style="color:var(--mute);max-width:60ch">The apps are separate, but some of them talk to each other.</p>
   <div class="cards">
-    <div class="card"><h3>Orbit and Gallery</h3><p>People found by Face Orbit can show up as face albums in Sambhav Gallery, on the same phone.</p></div>
+    <div class="card"><h3>Orbit and Jharokha</h3><p>People found by Face Orbit can show up as face albums in Jharokha, on the same phone.</p></div>
     <div class="card"><h3>Phone and laptop</h3><p>QR Drop moves files and copied text between your phone and Windows laptop after one scan.</p></div>
     <div class="card"><h3>On your device</h3><p>Photos, SMS and files are read on the phone. Sharing features use the internet only when you turn them on.</p></div>
   </div>
@@ -145,9 +145,9 @@ header nav a:hover{background:rgba(255,255,255,.17);translate:0 -1px}
     <li>Tap <b>Download APK</b> on your Android phone (Android 10 or newer).</li>
     <li>Open the downloaded file. If asked, allow your browser to install unknown apps.</li>
     <li>Tap <b>Install</b>. Play Protect may warn you because the app is not from the Play Store.</li>
-    <li>For Kharcha, Android may block the SMS permission for side-loaded apps. Open the app's info page, tap the three dots, choose <b>Allow restricted settings</b>, then give the permission.</li>
+    <li>For Gullak, Android may block the SMS permission for side-loaded apps. Open the app's info page, tap the three dots, choose <b>Allow restricted settings</b>, then give the permission.</li>
   </ol>
-  <p class="note">These are personal projects, free for personal use, without outside security review. Install only if you are comfortable with that. Face Orbit and Sambhav Gallery use InsightFace models, which allow non-commercial use only.</p>
+  <p class="note">These are personal projects, free for personal use, without outside security review. Install only if you are comfortable with that. Face Orbit and Jharokha use InsightFace models, which allow non-commercial use only.</p>
 </section>
 
 <footer class="wrap"><span>Made by Sambhav Jain</span><span><a href="https://sambhav2405.github.io/">Portfolio</a> &nbsp; <a href="https://github.com/sambhav2405">GitHub</a></span></footer>
@@ -166,30 +166,30 @@ const APPS=[
  feats:['Sorts your gallery by person','Search from a selfie or any photo','Private event groups where each guest gets their own photos'],
  ver:'1.22.1',size:'121 MB',repo:'face-orbit-android',file:'FaceOrbit.apk',extra:['Windows, Mac and Linux','https://faceorbit.jainsambhav877.workers.dev'],
  floats:['3 new faces found','Runs offline']},
-{id:'gallery',name:'Sambhav Gallery',ic:'gallery',a:'#ff9b7a',b:'#22b59a',c:'#ff9b7a',d:'#b5563c',on:'#3a150c',
+{id:'gallery',name:'Jharokha',ic:'gallery',a:'#ff9b7a',b:'#22b59a',c:'#ff9b7a',d:'#b5563c',on:'#3a150c',
  lead:'A warm, rounded gallery with editing tools and a private folder that opens only with your PIN or fingerprint.',
  feats:['Photos, videos, albums and face albums','Photo and video editing','Encrypted private folder'],
- ver:'1.5.2',size:'39 MB',repo:'sambhav-gallery',file:'SambhavGallery.apk',
+ ver:'1.6',size:'39 MB',repo:'jharokha',file:'Jharokha.apk',
  floats:['Private folder locked','Moved to recycle bin']},
-{id:'kharcha',name:'Sambhav Kharcha',ic:'kharcha',a:'#c9a7ff',b:'#ff6fae',c:'#c9a7ff',d:'#7b59b8',on:'#241040',
+{id:'kharcha',name:'Gullak',ic:'kharcha',a:'#c9a7ff',b:'#ff6fae',c:'#c9a7ff',d:'#7b59b8',on:'#241040',
  lead:'Reads bank messages on your phone and shows where the money went. No typing for most entries.',
  feats:['Picks up debits and credits from bank SMS','Imports GPay, Paytm and PhonePe statements to find gaps','Categories, charts, limits and reminders'],
- ver:'2.4',size:'3 MB',repo:'sambhav-kharcha',file:'SambhavKharcha.apk',
+ ver:'2.5',size:'3 MB',repo:'gullak',file:'Gullak.apk',
  floats:['₹20 chai added','Under this week’s limit']},
-{id:'music',name:'Sambhav Music',ic:'music',a:'#ff8a75',b:'#8fe0d0',c:'#8fe0d0',d:'#3f9786',on:'#0d332c',
+{id:'music',name:'Dhun',ic:'music',a:'#8b6cff',b:'#4a2fd0',c:'#8fe0d0',d:'#3f9786',on:'#0d332c',
  lead:'Plays the songs already on your phone, with a turntable you can watch spin. No ads, works offline.',
  feats:['Choice of looks','Playlists, folders and search','Keeps playing in the background'],
- ver:'1.0',size:'3 MB',repo:'sambhav-music',file:'SambhavMusic.apk',
+ ver:'1.1',size:'3 MB',repo:'dhun',file:'Dhun.apk',
  floats:['Now playing','Sleep timer set']},
 {id:'file-hub',name:'File Hub',ic:'files',a:'#ff8fc0',b:'#9b7bff',c:'#ff8fc0',d:'#b04f7a',on:'#3a0d22',
  lead:'See what is filling your phone, open almost any file and convert it, in one small app.',
  feats:['Storage overview and files by type','PDF, image and document viewers','Converters, link downloader and recycle bin'],
- ver:'1.0.0',size:'4 MB',repo:'file-hub',file:'FileHub.apk',
+ ver:'1.0.1',size:'4 MB',repo:'file-hub',file:'FileHub.apk',
  floats:['Saved as PDF','13.6 GB free']},
-{id:'qr-drop',name:'QR Drop',ic:'qr',a:'#f2674a',b:'#ffc857',c:'#ffc857',d:'#b0872c',on:'#2e1f00',
+{id:'qr-drop',name:'QR Drop',ic:'qr',a:'#4fb3ff',b:'#1668c4',c:'#ffc857',d:'#b0872c',on:'#2e1f00',
  lead:'Scan the code on your laptop once, then send files and copied text both ways over your own Wi-Fi. No cable, no Bluetooth.',
  feats:['One scan to connect','Ctrl + Alt + Q shows the code on the laptop','Encrypted transfer between your own devices'],
- ver:'1.1',size:'2 MB',repo:'qr-drop',file:'QRDrop.apk',extra:['Windows setup (69 MB)',gh('qr-drop','QRDrop-Setup.exe')],
+ ver:'1.2',size:'2 MB',repo:'qr-drop',file:'QRDrop.apk',extra:['Windows setup (69 MB)',gh('qr-drop','QRDrop-Setup.exe')],
  floats:['Text copied. Press Ctrl+V','File received']}
 ];
 /* ---------- screens rebuilt from each app's own layout and colours ---------- */
@@ -209,28 +209,28 @@ const faceOrbit=[
 ['People',foBar('People')+foBtn('Find my photos (selfie)','#ff6b9d')+foBtn('Find a person from a photo','#ffd93d')+el('display:grid;grid-template-columns:repeat(3,1fr);gap:11px 6px;margin-top:4px;text-align:center',faces.map((n,i)=>`<div><div style="width:60px;height:60px;margin:auto;border-radius:50%;background:linear-gradient(150deg,hsl(${i*41},55%,70%),hsl(${i*41+30},45%,42%));position:relative;overflow:hidden"><span style="position:absolute;left:20px;top:12px;width:20px;height:22px;border-radius:50%;background:#ffffffb0"></span><span style="position:absolute;left:9px;top:37px;width:42px;height:34px;border-radius:50%;background:#ffffff80"></span></div><b style="font-size:11px">${n}</b><div class="s" style="font-size:9.5px">${90-i*7} photos</div></div>`).join(''))+foNav(1)],
 ['Scan',foBar('Scan')+'<b>Face recognition</b>'+el(`display:grid;grid-template-columns:1fr 1fr;${FB}overflow:hidden;text-align:center;font-weight:800`,'<div style="background:#ffd93d;padding:9px;border-right:2.5px solid #111">Fast</div><div style="background:#fff;padding:9px">Accurate</div>')+'<b>Which photos?</b>'+el(`display:grid;grid-template-columns:1.2fr 1fr 1fr;${FB}overflow:hidden;text-align:center;font-weight:800;font-size:11px`,'<div style="background:#ffd93d;padding:9px 2px;border-right:2.5px solid #111">Everything</div><div style="background:#fff;padding:9px 2px;border-right:2.5px solid #111">One album</div><div style="background:#fff;padding:9px 2px">I choose</div>')+el(`${FB}background:#6bcbff;padding:12px;display:flex;gap:11px;align-items:center`,'<div style="width:50px;height:50px;flex:none;border-radius:50%;background:conic-gradient(#111 42%,#fff 0);display:grid;place-items:center"><div style="width:38px;height:38px;border-radius:50%;background:#6bcbff;display:grid;place-items:center;font-weight:800;font-size:11px">42%</div></div><div><b>Reading faces</b><div class="s">5880 of 14000, about 38 min left</div></div>')+foBtn('Stop','#fff')+foNav(2)]];
 
-/* Sambhav Gallery */
+/* Jharokha */
 const GS='box-shadow:0 6px 13px rgba(201,118,79,.3),inset 0 2px 0 rgba(255,255,255,.85),inset 0 -3px 6px rgba(160,80,50,.1);';
 const gNav=(on,top='auto')=>el(`margin-top:${top};display:flex;padding:5px;border-radius:30px;background:#fffaf6;${GS}`,[['photo','Photos'],['folder','Albums'],['video','Videos'],['face','People'],['grid','More']].map((x,i)=>`<div style="flex:1;text-align:center;padding:6px 0;border-radius:24px;font-size:9.5px;font-weight:${i===on?800:600};${i===on?'background:#f2674a;color:#fff;'+GS:'color:#8a6a5e'}">${ic(x[0],undefined,17)}<br>${x[1]}</div>`).join(''));
 const gChip=(t,on)=>`<span style="padding:6px 12px;border-radius:99px;font-weight:700;font-size:11px;${GS}background:${on?'#f2674a':'#fffaf6'};color:${on?'#fff':'#4a2a22'}">${t}</span>`;
 const scene=(i)=>{const h=(i*53)%360;return `<div style="aspect-ratio:1;border-radius:10px;background:linear-gradient(180deg,hsl(${h},60%,78%) 0 55%,hsl(${h+60},35%,45%) 55%);position:relative;overflow:hidden"><span style="position:absolute;width:26%;aspect-ratio:1;border-radius:50%;background:#fff8;right:14%;top:14%"></span><span style="position:absolute;left:-10%;right:30%;bottom:-20%;height:66%;background:hsl(${h+80},32%,34%);border-radius:50% 50% 0 0"></span></div>`};
 const pics=(n,f)=>el('display:grid;grid-template-columns:repeat(3,1fr);gap:4px',Array.from({length:n},(_,i)=>scene(i+f)).join(''));
 const gallery=[
-['Photos',el('display:flex;align-items:center;gap:12px','<div style="flex:1;font-size:18px;font-weight:800">Sambhav Gallery</div>'+ic('search','#4a2a22',20)+ic('cam','#4a2a22',20))+el('display:flex;gap:8px',gChip('All',1)+gChip('Recent')+gChip('Favourites'))+'<b>Today</b>'+pics(6,1)+'<b>Yesterday</b>'+pics(6,9)+gNav(0)],
+['Photos',el('display:flex;align-items:center;gap:12px','<div style="flex:1;font-size:18px;font-weight:800">Jharokha</div>'+ic('search','#4a2a22',20)+ic('cam','#4a2a22',20))+el('display:flex;gap:8px',gChip('All',1)+gChip('Recent')+gChip('Favourites'))+'<b>Today</b>'+pics(6,1)+'<b>Yesterday</b>'+pics(6,9)+gNav(0)],
 ['Albums','<div style="font-size:19px;font-weight:800">Albums</div>'+el('display:grid;grid-template-columns:1fr 1fr;gap:11px',[['Camera',412],['Screenshots',58],['WhatsApp',230],['Trips',96]].map((a,i)=>el(`background:#fffaf6;border-radius:18px;padding:7px;${GS}`,scene(i*5+3)+`<b>${a[0]}</b><div class="s">${a[1]} items</div>`)).join(''))+el(`align-self:flex-end;margin-top:auto;padding:11px 16px;border-radius:16px;background:#ffdace;font-weight:800;${GS}`,'+ New album')+gNav(1,'0')],
 ['Private',el('text-align:center;margin-top:18px',`<div style="width:58px;height:58px;margin:0 auto 8px;border-radius:20px;background:#f2674a;display:grid;place-items:center;${GS}">${ic('lock','#fff',28)}</div><div style="font-size:18px;font-weight:800">Private folder</div><div class="s">Enter your PIN</div>`)+el('display:flex;justify-content:center;gap:12px;margin:8px 0',[1,1,1,0].map(x=>`<span style="width:13px;height:13px;border-radius:50%;background:${x?'#f2674a':'#f1d6c8'}"></span>`).join(''))+el('display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:0 24px',['1','2','3','4','5','6','7','8','9','','0','⌫'].map(n=>n?`<div style="aspect-ratio:1;border-radius:50%;background:#fffaf6;display:grid;place-items:center;font-size:18px;font-weight:800;${GS}">${n}</div>`:'<div></div>').join(''))]];
 
-/* Sambhav Kharcha, Mithai theme */
+/* Gullak, Mithai theme */
 const KS='box-shadow:0 7px 14px rgba(140,70,90,.22),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 6px rgba(120,40,70,.12);border-radius:20px;';
 const kp=(inner,bg='#fff8f0',extra='')=>el(`background:${bg};padding:9px 12px;${KS}${extra}`,inner);
 const kNav=on=>el('margin-top:auto;background:#452640;color:#d9bfd3;display:flex;justify-content:space-around;padding:6px 4px;border-radius:28px',[['home','Home'],['list','History'],['cash','Cash'],['chart','Insights'],['rule','Rules']].map((x,i)=>`<div style="text-align:center;font-size:9.5px;font-weight:800;padding:5px 7px;border-radius:16px;${i===on?'background:#ff7d68;color:#fff':''}">${ic(x[0],undefined,17)}<br>${x[1]}</div>`).join(''));
 const kRow=(e,col,a,b,r,g)=>kp(`<div style="display:flex;gap:9px;align-items:center"><span style="width:32px;height:32px;border-radius:50%;background:${col};display:grid;place-items:center;font-size:15px;flex:none">${e}</span><div style="flex:1;min-width:0"><b>${a}</b><div style="font-size:10px;color:#8d6680">${b}</div></div><b style="color:${g?'#0e7c58':'#452640'}">${r}</b></div>`);
 const bub=(x,y,d,col,n,v)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${d}px;height:${d}px;background:${col};display:grid;place-content:center;text-align:center;${KS}border-radius:50%"><span style="font-size:10px">${n}</span><b style="font-size:${d>90?17:11.5}px">${v}</b></div>`;
 const kharcha=[
-['Home',el('display:flex;gap:7px;align-items:center','<div style="flex:1"><div class="s">Hi,</div><div style="font-size:19px;font-weight:800;line-height:1.1">Sambhav</div></div>'+['eye','find','gear'].map(x=>`<span style="width:34px;height:34px;display:grid;place-items:center;background:#fff8f0;${KS}border-radius:12px">${ic(x,'#452640',17)}</span>`).join(''))+kp('<div style="font-size:12px">Total balance</div><div style="font-size:33px;font-weight:800;line-height:1.15">₹12,480</div><div style="font-size:10px">Today ₹205&nbsp;&nbsp; This month ₹6,320</div>','#ff7d68','color:#fff;padding:12px 18px')+kp('<div style="text-align:center;font-weight:800">Scan QR and pay</div>','#8fe0c4')+kp('<div style="display:flex;font-weight:800;margin-bottom:7px"><span style="flex:1">Monthly budget</span><span style="color:#8d6680">₹3,680 left</span></div><div style="height:8px;border-radius:9px;background:#4526401a"><div style="width:63%;height:100%;border-radius:9px;background:#ff7d68"></div></div>')+'<b style="font-size:14px">Where it went</b>'+el('position:relative;height:120px',bub(6,4,108,'#ffb3a3','Food','₹2,140')+bub(112,20,78,'#8fe0c4','Travel','₹960')+bub(186,56,64,'#ffd56b','Bills','₹720')+bub(188,2,50,'#c9b6ff','Chai','₹180'))+kNav(0)],
+['Home',el('display:flex;gap:7px;align-items:center','<div style="flex:1"><div class="s">Hi,</div><div style="font-size:19px;font-weight:800;line-height:1.1">there</div></div>'+['eye','find','gear'].map(x=>`<span style="width:34px;height:34px;display:grid;place-items:center;background:#fff8f0;${KS}border-radius:12px">${ic(x,'#452640',17)}</span>`).join(''))+kp('<div style="font-size:12px">Total balance</div><div style="font-size:33px;font-weight:800;line-height:1.15">₹12,480</div><div style="font-size:10px">Today ₹205&nbsp;&nbsp; This month ₹6,320</div>','#ff7d68','color:#fff;padding:12px 18px')+kp('<div style="text-align:center;font-weight:800">Scan QR and pay</div>','#8fe0c4')+kp('<div style="display:flex;font-weight:800;margin-bottom:7px"><span style="flex:1">Monthly budget</span><span style="color:#8d6680">₹3,680 left</span></div><div style="height:8px;border-radius:9px;background:#4526401a"><div style="width:63%;height:100%;border-radius:9px;background:#ff7d68"></div></div>')+'<b style="font-size:14px">Where it went</b>'+el('position:relative;height:120px',bub(6,4,108,'#ffb3a3','Food','₹2,140')+bub(112,20,78,'#8fe0c4','Travel','₹960')+bub(186,56,64,'#ffd56b','Bills','₹720')+bub(188,2,50,'#c9b6ff','Chai','₹180'))+kNav(0)],
 ['History','<div style="font-size:19px;font-weight:800">History</div>'+kp('<span style="color:#8d6680">Search: chole bhature, chai, October</span>')+'<div class="s">42 payments, spent ₹6,320</div>'+kRow('🍛','#ffd3c9','Chole bhature','Today 1:12 pm  ••1234','−₹60')+kRow('☕','#ffe9b0','Chai','Today 10:40 am  ••1234','−₹20')+kRow('🛺','#c9f0e2','Auto','Yesterday  Cash','−₹80')+kRow('🥬','#d9f3c4','Sabzi','Yesterday  ••1234','−₹145')+kRow('💰','#c9f0e2','Money received','Mon  ••1234','+₹500',1)+kNav(1)]];
 
-/* Sambhav Music, Gubbara */
+/* Dhun, Gubbara */
 const MS='box-shadow:0 8px 15px rgba(170,90,70,.22),inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 7px rgba(120,40,60,.12);';
 const mb=(inner,bg,r=20,extra='')=>el(`background:${bg};border-radius:${r}px;${MS}${extra}`,inner);
 const art=(n,s,r=14)=>{const a=['<rect width="100" height="100" fill="#8fe0d0"/><path d="M22 42a14 14 0 0114-14 18 18 0 0133 4 12 12 0 011 24H32a12 12 0 01-10-14z" fill="#fff"/><path d="M34 64l-6 14M52 64l-6 18M70 64l-6 14" stroke="#1f6f8b" stroke-width="5" stroke-linecap="round"/>','<rect width="100" height="100" fill="#ff7a59"/><circle cx="50" cy="50" r="30" fill="#ffd45c"/><path d="M40 100l7-54h6l7 54z" fill="#4b1d3f"/>','<rect width="100" height="100" fill="#2a2766"/><circle cx="66" cy="32" r="16" fill="#ffefb0"/><circle cx="74" cy="26" r="13" fill="#2a2766"/><path d="M0 100V70h16V60h14v12h20V64h18v10h32v26z" fill="#141238"/>','<rect width="100" height="100" fill="#d9f26b"/><g fill="#ff6f61"><ellipse cx="50" cy="24" rx="13" ry="20"/><ellipse cx="50" cy="76" rx="13" ry="20"/><ellipse cx="25" cy="50" rx="20" ry="13"/><ellipse cx="75" cy="50" rx="20" ry="13"/></g><circle cx="50" cy="50" r="13" fill="#ffd45c"/>'][n];return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" style="border-radius:${r}px;flex:none" aria-hidden="true">${a}</svg>`};
@@ -239,7 +239,7 @@ const mSong=(n,t,a,d)=>mb(`<div style="display:flex;gap:10px;align-items:center;
 const mQ=(i,t,bg)=>mb(`<div style="text-align:center;padding:8px 0;font-weight:800;font-size:11px">${ic(i,'#4b2740',19)}<br>${t}</div>`,bg,18,'flex:1;');
 const mBtn=(i,bg,s,c='#4b2740')=>mb(`<div style="width:${s}px;height:${s}px;display:grid;place-items:center">${ic(i,c,s*.42,['play','pause','prev','next'].includes(i)?c:'none')}</div>`,bg,s/2,'flex:none;');
 const music=[
-['Home',el('display:flex;align-items:center','<div style="flex:1;font-size:24px;font-weight:800;line-height:1.05">Hi,<br>Sambhav</div>'+mBtn('gear','#cdbdff',42))+mb(`<div style="display:flex;gap:11px;align-items:center;padding:11px;color:#fff">${art(0,66,20)}<div style="flex:1"><b style="font-size:13.5px">Chai aur Baarish</b><div style="font-size:10.5px">Neel Sagar</div></div>${mBtn('pause','#fff8f1',42,'#ff6f55')}</div>`,'#ff8a75',28)+el('display:flex;gap:10px',mQ('shuffle','Shuffle','#a9ead7')+mQ('heart','42 liked','#ffd873')+mQ('list','280 songs','#cdbdff'))+el('display:flex;gap:6px',['Songs','Albums','Artists','Folders'].map((c,i)=>`<span style="padding:5px 11px;border-radius:99px;font-size:10.5px;font-weight:800;background:${i?'#fff8f1':'#4b2740'};color:${i?'#4b2740':'#fff'}">${c}</span>`).join(''))+mSong(1,'Purani Sadak','The Kite Room','5:05')+mSong(2,'Chhat Pe Chand','Ira Vale','3:48')+mSong(3,'Gulmohar','Mitti Band','4:12')+mNav(0)],
+['Home',el('display:flex;align-items:center','<div style="flex:1;font-size:24px;font-weight:800;line-height:1.05">Hi<br>there</div>'+mBtn('gear','#cdbdff',42))+mb(`<div style="display:flex;gap:11px;align-items:center;padding:11px;color:#fff">${art(0,66,20)}<div style="flex:1"><b style="font-size:13.5px">Chai aur Baarish</b><div style="font-size:10.5px">Neel Sagar</div></div>${mBtn('pause','#fff8f1',42,'#ff6f55')}</div>`,'#ff8a75',28)+el('display:flex;gap:10px',mQ('shuffle','Shuffle','#a9ead7')+mQ('heart','42 liked','#ffd873')+mQ('list','280 songs','#cdbdff'))+el('display:flex;gap:6px',['Songs','Albums','Artists','Folders'].map((c,i)=>`<span style="padding:5px 11px;border-radius:99px;font-size:10.5px;font-weight:800;background:${i?'#fff8f1':'#4b2740'};color:${i?'#4b2740':'#fff'}">${c}</span>`).join(''))+mSong(1,'Purani Sadak','The Kite Room','5:05')+mSong(2,'Chhat Pe Chand','Ira Vale','3:48')+mSong(3,'Gulmohar','Mitti Band','4:12')+mNav(0)],
 ['Playing',el('display:flex;align-items:center',mBtn('back','#fff8f1',34)+'<b style="flex:1;text-align:center">Now playing</b>'+mBtn('heart','#fff8f1',34))+mb(`<div style="padding:16px;position:relative"><div style="aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#4b2740 0 3px,#5a3350 3px 6px);display:grid;place-items:center">${art(0,82,41)}</div><span style="position:absolute;right:26px;top:14px;width:8px;height:105px;border-radius:8px;background:#fff8f1;transform:rotate(24deg);transform-origin:top"></span><span style="position:absolute;right:14px;top:8px;width:24px;height:24px;border-radius:50%;background:#ffd873"></span></div>`,'#a9ead7',36,'margin:0 8px;')+'<div><div style="font-size:17px;font-weight:800">Chai aur Baarish</div><div class="s">Neel Sagar</div></div><div style="height:9px;border-radius:9px;background:#f5cdbb"><div style="width:38%;height:100%;border-radius:9px;background:#ff8a75"></div></div>'+el('display:flex;justify-content:center;gap:22px;align-items:center',mBtn('prev','#ffd873',44)+mBtn('pause','#ff8a75',62,'#fff')+mBtn('next','#ffd873',44))+el('display:flex;justify-content:space-between',mBtn('shuffle','#a9ead7',38)+mBtn('repeat','#cdbdff',38)+mBtn('moon','#fff8f1',38)+mBtn('rule','#fff8f1',38)+mBtn('plus','#fff8f1',38))+mNav(1)]];
 
 /* File Hub */
