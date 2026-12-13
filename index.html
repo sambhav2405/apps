@@ -100,6 +100,19 @@ header nav{gap:6px;font-size:15.5px;color:var(--ink)}
 header nav a{font-weight:800;padding:7px 14px;border-radius:999px;transition:background-color .15s,translate .15s}
 header nav a:hover{background:rgba(255,255,255,.17);translate:0 -1px}
 :root[data-t="cream"] header nav a:hover{background:rgba(120,40,80,.1)}
+.search-wrap{position:relative;flex:1;max-width:300px;min-width:190px}
+.search-in{width:100%;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 34px;font:600 13.5px "Plus Jakarta Sans",sans-serif;background:rgba(255,255,255,.12);color:var(--ink);outline:none;transition:background .15s,border-color .15s}
+.search-in::placeholder{color:var(--mute)}
+.search-in:focus{background:rgba(255,255,255,.22);border-color:var(--ink)}
+:root[data-t="cream"] .search-in{background:rgba(255,255,255,.8);border-color:rgba(95,40,70,.2)}
+.search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.75}
+.sug-box{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 44px rgba(0,0,0,.45);padding:6px;display:none;z-index:50;max-height:320px;overflow:auto}
+:root[data-t="cream"] .sug-box{background:#fff8f1;box-shadow:0 20px 40px rgba(90,40,60,.18)}
+.sug-box.open{display:block}
+.sug-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:9px 12px;border-radius:12px;cursor:pointer;font:inherit}
+.sug-item:hover,.sug-item.act{background:var(--panel)}
+.sug-item b{font-size:13.5px;display:block}.sug-item small{font-size:11.5px;color:var(--mute);display:block}
+.sug-tag{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:var(--ink);white-space:nowrap}
 .app,.eco,.how{scroll-margin-top:86px}
 .card,.how .note,.tabs{backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
 .card{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 36px rgba(0,0,0,.22)}
@@ -114,6 +127,11 @@ header nav a:hover{background:rgba(255,255,255,.17);translate:0 -1px}
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="wrap">
   <b>Pitara</b>
+  <div class="search-wrap" role="search">
+    <svg class="search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="appSearch" class="search-in" type="search" placeholder="Search apps, MacBook, SMS…" autocomplete="off" aria-label="Search apps">
+    <div id="appSuggest" class="sug-box" role="listbox"></div>
+  </div>
   <nav><a href="#face-orbit">Apps</a><a href="#together">Ecosystem</a><a href="#install">How to install</a><a href="https://sambhav2405.github.io/">Portfolio</a></nav>
   <div class="themes" role="group" aria-label="Page colour"><button data-t="" style="background:#1f4d3a" title="Forest" aria-label="Forest"></button><button data-t="cream" style="background:#fbdccb" title="Cream" aria-label="Cream"></button><button data-t="plum" style="background:#5a1f48" title="Plum" aria-label="Plum"></button></div>
 </header>
@@ -188,10 +206,10 @@ const APPS=[
  ver:'1.0.1',size:'4 MB',repo:'file-hub',file:'FileHub.apk',
  floats:['Saved as PDF','13.6 GB free']},
 {id:'qr-drop',name:'QR Drop',ic:'qr',a:'#4fb3ff',b:'#1668c4',c:'#ffc857',d:'#b0872c',on:'#2e1f00',
- lead:'Scan the code on your laptop once, then send files and copied text both ways over your own Wi-Fi. No cable, no Bluetooth.',
- feats:['One scan to connect','Ctrl + Alt + Q shows the code on the laptop','Encrypted transfer between your own devices'],
- ver:'1.2',size:'2 MB',repo:'qr-drop',file:'QRDrop.apk',extra:['Windows setup (69 MB)',gh('qr-drop','QRDrop-Setup.exe')],
- floats:['Text copied. Press Ctrl+V','File received']}
+ lead:'Scan the code on your laptop once, or open the Web App via Google Lens / iPhone Camera to transfer across Windows, MacBook, Linux, Android & iPhone.',
+ feats:['Works on Android, iPhone Web, Windows, MacBook & Linux','USB cable transfer, local Wi-Fi portal & AES-256-GCM cloud relay','Ctrl + Alt + Q & 1-tap 4x2 home widget (Clip, Files, Scan)'],
+ ver:'2.2',size:'2.8 MB',repo:'qr-drop',file:'QRDrop.apk',extra:[['Windows EXE',gh('qr-drop','QRDrop-Setup.exe')],['Mac (Apple Silicon)',gh('qr-drop','QRDrop-macOS-arm64.tar.gz')],['Mac (Intel)',gh('qr-drop','QRDrop-macOS-x64.tar.gz')],['Linux x64',gh('qr-drop','QRDrop-Linux-x64.tar.gz')],['Web App (iPhone/Browser)','https://sambhav2405.github.io/qr-drop/']],
+ floats:['Text copied. Press Ctrl+V','Mac, Linux & Web ready']}
 ];
 /* ---------- screens rebuilt from each app's own layout and colours ---------- */
 const P={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',face:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c2 2.4 5 2.4 7 0M9 9.5v.3M15 9.5v.3"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',star:'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 6.3M20 4v7h-7"/>',plus:'<path d="M12 5v14M5 12h14"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/>',folder:'<path d="M3 7a2 2 0 012-2h4l2 3h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',photo:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M4 18l5-5 4 3 3-2 4 4"/><circle cx="9" cy="9" r="1.5"/>',video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',grid:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',play:'<path d="M8 5v14l11-7z"/>',pause:'<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>',prev:'<path d="M5 5h2.5v14H5zM19 5l-10 7 10 7z"/>',next:'<path d="M16.5 5H19v14h-2.5zM5 5l10 7-10 7z"/>',back:'<path d="M6 9l6 6 6-6"/>',shuffle:'<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>',heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>',repeat:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/>',moon:'<path d="M20 14a8 8 0 01-10-10 8 8 0 1010 10z"/>',clean:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 15l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',image:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M6 17l4-5 3 3 2-2 3 4"/>',music:'<path d="M9 18V5l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="15" r="3"/>',doc:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>',down:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',zip:'<path d="M5 3h14v18H5zM12 3v10M10 6h4M10 9h4"/>',bin:'<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>',cloud:'<path d="M7 18a4 4 0 01-.5-8 6 6 0 0111.5 1.5A3.5 3.5 0 0117 18z"/><path d="M12 11v5M10 14l2 2 2-2"/>',find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',chart:'<path d="M5 20V11M12 20V4M19 20v-6"/>',rule:'<path d="M4 6h16M4 12h10M4 18h13"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'};
@@ -270,7 +288,7 @@ APPS.forEach(p=>{
   const s=document.createElement('section');s.className='app';s.id=p.id;
   s.style.cssText=`--c:${p.c};--d:${p.d};--on:${p.on}`;
   s.innerHTML=`<div class="reveal"><h2>${p.name}</h2><p class="lead">${p.lead}</p><ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
-   <div class="actions"><a class="btn" href="${gh(p.repo,p.file)}">Download APK</a>${p.extra?`<a class="btn line" href="${p.extra[1]}">${p.extra[0]}</a>`:''}</div>
+   <div class="actions"><a class="btn" href="${gh(p.repo,p.file)}">Download APK</a>${p.extra?(Array.isArray(p.extra[0])?p.extra.map(x=>`<a class="btn line" href="${x[1]}">${x[0]}</a>`).join(''):`<a class="btn line" href="${p.extra[1]}">${p.extra[0]}</a>`):''}</div>
    <div class="meta">Version <span class="ver" data-repo="${p.repo}">${p.ver}</span>, ${p.size}, Android 10+ &nbsp; <a href="https://github.com/sambhav2405/${p.repo}">Source code</a></div></div>
   <div class="stage reveal"><div class="rig"><div class="phone"><div class="screen" style="${p.ui[0]}">${p.views.map((v,i)=>`<div class="view ${i?'':'on'}">${v[1]}</div>`).join('')}</div></div>
    <div class="float a">${p.floats[0]}</div><div class="float b">${p.floats[1]}</div></div>
@@ -320,6 +338,38 @@ const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;st=Array.from({len
 const paint=()=>{g.clearRect(0,0,W,H);for(const s of st){const y=(s.y-scrollY*s.z*.25)%H;g.fillStyle=`rgba(${spark},${.18+s.z*.42})`;g.beginPath();g.arc(s.x,y<0?y+H:y,s.z*1.5,0,7);g.fill()}};
 addEventListener('resize',()=>{size();paint()});size();paint();
 if(!reduce)(function drift(){for(const s of st){s.x+=s.z*.08;if(s.x>W)s.x=0}paint();requestAnimationFrame(drift)})();
+
+/* App Search with live auto-suggestions */
+const sIn=document.getElementById('appSearch'),sBox=document.getElementById('appSuggest');
+const searchItems=[
+ ...APPS.map(p=>({title:p.name,sub:p.lead,tag:'App',keys:[p.name,p.id,p.lead,...p.feats,...(p.floats||[])].join(' ').toLowerCase(),go:()=>document.getElementById(p.id)?.scrollIntoView({behavior:'smooth',block:'center'})})),
+ {title:'QR Drop Web (iPhone / Browser)',sub:'Zero-install file & clipboard drop via Google Lens or Safari',tag:'Web',keys:'qr drop web iphone browser safari ios google lens link short',go:()=>location.href='https://sambhav2405.github.io/qr-drop/'},
+ {title:'MacBook & Linux QR Drop',sub:'Native macOS (Apple Silicon/Intel) & Linux x64 host builds',tag:'Desktop',keys:'macbook macos linux ubuntu qr drop desktop laptop',go:()=>document.getElementById('qr-drop')?.scrollIntoView({behavior:'smooth',block:'center'})},
+ {title:'How to install APK',sub:'Android 10+ sideloading & restricted SMS permission guide',tag:'Guide',keys:'install apk sideload permission sms',go:()=>document.getElementById('install')?.scrollIntoView({behavior:'smooth',block:'start'})}
+];
+let actIdx=-1,curMatches=[];
+function showSug(q){
+ const term=q.trim().toLowerCase();
+ curMatches=!term?searchItems.slice(0,6):searchItems.filter(x=>x.title.toLowerCase().includes(term)||x.keys.includes(term)).slice(0,7);
+ actIdx=-1;
+ if(!curMatches.length){sBox.innerHTML='<div style="padding:10px 12px;font-size:12.5px;color:var(--mute)">No matching apps found</div>';}
+ else{
+  sBox.innerHTML=curMatches.map((m,i)=>`<button type="button" class="sug-item" data-i="${i}"><span><b>${m.title}</b><small>${m.sub.slice(0,64)}${m.sub.length>64?'…':''}</small></span><span class="sug-tag">${m.tag}</span></button>`).join('');
+  sBox.querySelectorAll('.sug-item').forEach(b=>b.onclick=()=>{sBox.classList.remove('open');curMatches[+b.dataset.i].go();});
+ }
+ sBox.classList.add('open');
+}
+sIn.addEventListener('focus',()=>showSug(sIn.value));
+sIn.addEventListener('input',()=>showSug(sIn.value));
+sIn.addEventListener('keydown',e=>{
+ const els=sBox.querySelectorAll('.sug-item');
+ if(e.key==='ArrowDown'){e.preventDefault();actIdx=Math.min(actIdx+1,els.length-1);}
+ else if(e.key==='ArrowUp'){e.preventDefault();actIdx=Math.max(actIdx-1,0);}
+ else if(e.key==='Enter'&&curMatches.length){e.preventDefault();sBox.classList.remove('open');curMatches[Math.max(0,actIdx)].go();}
+ else if(e.key==='Escape'){sBox.classList.remove('open');}
+ els.forEach((el,i)=>el.classList.toggle('act',i===actIdx));
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))sBox.classList.remove('open');});
 </script>
 </body>
 </html>
