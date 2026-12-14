@@ -183,32 +183,32 @@ const APPS=[
 {id:'face-orbit',name:'Face Orbit',ic:'orbit',a:'#ffd93d',b:'#ff6b9d',c:'#ff6b9d',d:'#b93e68',on:'#111',
  lead:'Finds the people in your photos, on the phone itself. Take a selfie or pick one picture and get every photo of that person.',
  feats:['Sorts your gallery by person','Search from a selfie or any photo','Private event groups where each guest gets their own photos'],
- ver:'1.22.1',size:'121 MB',repo:'face-orbit-android',file:'FaceOrbit.apk',extra:['Windows, Mac and Linux','https://faceorbit.jainsambhav877.workers.dev'],
+ ver:'1.24.0',size:'106 MB',repo:'face-orbit-android',file:'FaceOrbit.apk',extra:['Windows, Mac and Linux','https://faceorbit.jainsambhav877.workers.dev'],
  floats:['3 new faces found','Runs offline']},
 {id:'gallery',name:'Jharokha',ic:'gallery',a:'#ff9b7a',b:'#22b59a',c:'#ff9b7a',d:'#b5563c',on:'#3a150c',
  lead:'A warm, rounded gallery with editing tools and a private folder that opens only with your PIN or fingerprint.',
  feats:['Photos, videos, albums and face albums','Photo and video editing','Encrypted private folder'],
- ver:'1.6',size:'39 MB',repo:'jharokha',file:'Jharokha.apk',
+ ver:'1.9',size:'40 MB',repo:'jharokha',file:'Jharokha.apk',
  floats:['Private folder locked','Moved to recycle bin']},
 {id:'kharcha',name:'Gullak',ic:'kharcha',a:'#c9a7ff',b:'#ff6fae',c:'#c9a7ff',d:'#7b59b8',on:'#241040',
  lead:'Reads bank messages on your phone and shows where the money went. No typing for most entries.',
  feats:['Picks up debits and credits from bank SMS','Imports any bank, ATM, card or UPI PDF (even password-protected)','Categories, charts, limits and reminders'],
- ver:'3.7',size:'3 MB',repo:'gullak',file:'Gullak.apk',
+ ver:'3.7',size:'3.3 MB',repo:'gullak',file:'Gullak.apk',
  floats:['₹20 chai added','Under this week’s limit']},
 {id:'music',name:'Dhun',ic:'music',a:'#8b6cff',b:'#4a2fd0',c:'#8fe0d0',d:'#3f9786',on:'#0d332c',
  lead:'Plays the songs already on your phone, with a turntable you can watch spin. No ads, works offline.',
  feats:['Choice of looks','Playlists, folders and search','Keeps playing in the background'],
- ver:'1.1',size:'3 MB',repo:'dhun',file:'Dhun.apk',
+ ver:'1.4',size:'3.5 MB',repo:'dhun',file:'Dhun.apk',
  floats:['Now playing','Sleep timer set']},
 {id:'file-hub',name:'File Hub',ic:'files',a:'#ff8fc0',b:'#9b7bff',c:'#ff8fc0',d:'#b04f7a',on:'#3a0d22',
  lead:'See what is filling your phone, open almost any file and convert it, in one small app.',
  feats:['Storage overview and files by type','PDF, image and document viewers','Converters, link downloader and recycle bin'],
- ver:'1.0.1',size:'4 MB',repo:'file-hub',file:'FileHub.apk',
+ ver:'1.3',size:'4.4 MB',repo:'file-hub',file:'FileHub.apk',
  floats:['Saved as PDF','13.6 GB free']},
 {id:'qr-drop',name:'QR Drop',ic:'qr',a:'#4fb3ff',b:'#1668c4',c:'#ffc857',d:'#b0872c',on:'#2e1f00',
  lead:'Scan the code on your laptop once, or open the Web App via Google Lens / iPhone Camera to transfer across Windows, MacBook, Linux, Android & iPhone.',
  feats:['Works on Android, iPhone Web, Windows, MacBook & Linux','USB cable transfer, local Wi-Fi portal & AES-256-GCM cloud relay','Ctrl + Alt + Q & 1-tap 4x2 home widget (Clip, Files, Scan)'],
- ver:'2.2',size:'2.8 MB',repo:'qr-drop',file:'QRDrop.apk',extra:[['Windows EXE',gh('qr-drop','QRDrop-Setup.exe')],['Mac (Apple Silicon)',gh('qr-drop','QRDrop-macOS-arm64.tar.gz')],['Mac (Intel)',gh('qr-drop','QRDrop-macOS-x64.tar.gz')],['Linux x64',gh('qr-drop','QRDrop-Linux-x64.tar.gz')],['Web App (iPhone/Browser)','https://sambhav2405.github.io/qr-drop/']],
+ ver:'2.4',size:'2.7 MB',repo:'qr-drop',file:'QRDrop.apk',extra:[['Windows EXE',gh('qr-drop','QRDrop-Setup.exe'),'QRDrop-Setup.exe'],['Mac (Apple Silicon)',gh('qr-drop','QRDrop-macOS-arm64.tar.gz'),'QRDrop-macOS-arm64.tar.gz'],['Mac (Intel)',gh('qr-drop','QRDrop-macOS-x64.tar.gz'),'QRDrop-macOS-x64.tar.gz'],['Linux x64',gh('qr-drop','QRDrop-Linux-x64.tar.gz'),'QRDrop-Linux-x64.tar.gz'],['Web App (iPhone/Browser)','https://sambhav2405.github.io/qr-drop/']],
  floats:['Text copied. Press Ctrl+V','Mac, Linux & Web ready']}
 ];
 /* ---------- screens rebuilt from each app's own layout and colours ---------- */
@@ -288,12 +288,18 @@ APPS.forEach(p=>{
   const s=document.createElement('section');s.className='app';s.id=p.id;
   s.style.cssText=`--c:${p.c};--d:${p.d};--on:${p.on}`;
   s.innerHTML=`<div class="reveal"><h2>${p.name}</h2><p class="lead">${p.lead}</p><ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
-   <div class="actions"><a class="btn" href="${gh(p.repo,p.file)}">Download APK</a>${p.extra?(Array.isArray(p.extra[0])?p.extra.map(x=>`<a class="btn line" href="${x[1]}">${x[0]}</a>`).join(''):`<a class="btn line" href="${p.extra[1]}">${p.extra[0]}</a>`):''}</div>
-   <div class="meta">Version <span class="ver" data-repo="${p.repo}">${p.ver}</span>, ${p.size}, Android 10+ &nbsp; <a href="https://github.com/sambhav2405/${p.repo}">Source code</a></div></div>
+   <div class="actions"><a class="btn dl" data-asset="${p.file}" href="${gh(p.repo,p.file)}" download="${p.file}" target="_blank" rel="noopener">Download APK</a>${p.extra?(Array.isArray(p.extra[0])?p.extra.map(x=>`<a class="btn line${x[2]?' dl':''}" ${x[2]?`data-asset="${x[2]}" download="${x[2]}"`:''} href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(''):`<a class="btn line" href="${p.extra[1]}" target="_blank" rel="noopener">${p.extra[0]}</a>`):''}</div>
+   <div class="dl-note" style="font-size:12.5px;color:var(--mute);margin-top:10px;display:none"></div>
+   <div class="meta">Version <span class="ver" data-repo="${p.repo}">${p.ver}</span>, ${p.size}, Android 10+ &nbsp; <a href="https://github.com/sambhav2405/${p.repo}/releases/latest" target="_blank" rel="noopener">All downloads</a> &nbsp; <a href="https://github.com/sambhav2405/${p.repo}">Source code</a></div></div>
   <div class="stage reveal"><div class="rig"><div class="phone"><div class="screen" style="${p.ui[0]}">${p.views.map((v,i)=>`<div class="view ${i?'':'on'}">${v[1]}</div>`).join('')}</div></div>
    <div class="float a">${p.floats[0]}</div><div class="float b">${p.floats[1]}</div></div>
    <div class="tabs">${p.views.map((v,i)=>`<button class="${i?'':'on'}">${v[0]}</button>`).join('')}</div></div>`;
   main.appendChild(s);
+  const note=s.querySelector('.dl-note');
+  s.querySelectorAll('a.dl').forEach(a=>a.addEventListener('click',()=>{
+   note.style.display='block';
+   note.innerHTML=`Starting <b>${a.dataset.asset}</b>… If it doesn’t start (or your browser/ISP blocks GitHub CDN), tap <a href="https://github.com/sambhav2405/${p.repo}/releases/latest" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">All downloads</a> or open in Chrome/Edge.`;
+  }));
   const views=s.querySelectorAll('.view'),tabs=s.querySelectorAll('.tabs button'),stage=s.querySelector('.stage'),rig=s.querySelector('.rig');
   let at=0,hold=false,seen=false;
   const show=i=>{at=i;views.forEach((v,k)=>v.classList.toggle('on',k===i));tabs.forEach((t,k)=>t.classList.toggle('on',k===i))};
@@ -308,8 +314,18 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{if(reduce)return;const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*14}deg)`};c.onpointerleave=()=>c.style.transform=''});
 
-/* show the newest version of each app */
-document.querySelectorAll('.ver').forEach(e=>fetch(`https://api.github.com/repos/sambhav2405/${e.dataset.repo}/releases/latest`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.tag_name)e.textContent=j.tag_name.replace(/^v/,'')}).catch(()=>{}));
+/* show the newest version and direct asset links of each app */
+document.querySelectorAll('.ver').forEach(e=>fetch(`https://api.github.com/repos/sambhav2405/${e.dataset.repo}/releases/latest`).then(r=>r.ok?r.json():null).then(j=>{
+ if(!j)return;
+ if(j.tag_name)e.textContent=j.tag_name.replace(/^v/,'');
+ if(Array.isArray(j.assets)){
+  const sec=e.closest('.app');
+  sec&&sec.querySelectorAll('a.dl[data-asset]').forEach(a=>{
+   const hit=j.assets.find(x=>x.name===a.dataset.asset);
+   if(hit&&hit.browser_download_url)a.href=hit.browser_download_url;
+  });
+ }
+}).catch(()=>{}));
 
 /* 3D orbit: drag to spin, click to jump */
 const orbit=document.getElementById('orbit');
